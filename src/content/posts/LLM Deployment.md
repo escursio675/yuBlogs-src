@@ -5,7 +5,6 @@ date: 2026-12-18
 summary: Why the best tools step out of the way.
 ---
 
-#aiML 
 # Running LLMs Locally with Ollama & Docker
 
 > Prerequesites include Docker, Docker Compose and Ollama image(ollama/ollama)
