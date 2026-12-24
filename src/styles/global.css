@@ -1,0 +1,5 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined { width: 1em; overflow: hidden; line-height: 1; vertical-align: middle; }

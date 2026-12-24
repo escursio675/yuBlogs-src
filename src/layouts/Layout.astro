@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Sidebar from '../components/Sidebar.astro';
+import SidebarToggle from '../components/SidebarToggle.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+
+const { title, description, current } = Astro.props;
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,401,500,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light-background text-light-on-surface antialiased">
+    <div
+      data-sidebar-shell
+      data-sidebar-collapsed="true"
+      class="group/shell min-h-screen flex flex-col lg:flex-row"
+    >
+      <Sidebar posts={posts} current={current} />
+      <main class="flex-1 px-gutter-md py-gutter-lg lg:p-gutter-xl">
+        <SidebarToggle
+          label="Margin & Ink"
+          class="hidden group-data-[sidebar-collapsed=true]/shell:inline-flex mb-gutter-md"
+        />
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>

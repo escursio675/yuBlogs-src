@@ -1,0 +1,35 @@
+---
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+---
+
+<button
+  type="button"
+  data-sidebar-toggle
+  aria-controls="sidebar"
+  aria-expanded="false"
+  class:list={[
+    'inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface border border-light-outline hover:border-accent text-label-sm',
+    className,
+  ]}
+>
+  {label}
+</button>
+
+<script>
+  const shell = document.querySelector<HTMLElement>('[data-sidebar-shell]');
+  const toggles = document.querySelectorAll<HTMLButtonElement>('[data-sidebar-toggle]');
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      if (!shell) return;
+      const collapsed = shell.dataset.sidebarCollapsed !== 'true';
+      shell.dataset.sidebarCollapsed = String(collapsed);
+      toggles.forEach((t) => t.setAttribute('aria-expanded', String(!collapsed)));
+    });
+  });
+</script>

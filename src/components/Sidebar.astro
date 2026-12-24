@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SidebarGroup from './SidebarGroup.astro';
+import SidebarToggle from './SidebarToggle.astro';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+  current?: string;
+}
+
+const { posts, current } = Astro.props;
+const genres = [...new Set(posts.map((p) => p.data.genre))];
+---
+
+<aside
+  id="sidebar"
+  class="lg:w-72 lg:shrink-0 p-gutter-lg flex flex-col gap-gutter-md group-data-[sidebar-collapsed=true]/shell:hidden"
+>
+  <div class="flex items-center justify-between">
+    <a href="/" class="text-title-lg">Margin &amp; Ink</a>
+    <SidebarToggle label="Collapse" />
+  </div>
+  <nav class="flex flex-col gap-gutter-md">
+    {genres.map((genre) => (
+      <SidebarGroup
+        genre={genre}
+        posts={posts.filter((p) => p.data.genre === genre)}
+        current={current}
+      />
+    ))}
+  </nav>
+</aside>

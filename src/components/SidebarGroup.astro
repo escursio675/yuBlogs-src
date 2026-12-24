@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SidebarLink from './SidebarLink.astro';
+
+interface Props {
+  genre: string;
+  posts: CollectionEntry<'posts'>[];
+  current?: string;
+}
+
+const { genre, posts, current } = Astro.props;
+---
+
+<details open>
+  <summary class="cursor-pointer text-label-md">{genre}</summary>
+  <ul class="pl-gutter-sm">
+    {posts.map((post) => (
+      <li>
+        <SidebarLink
+          href={`/${post.id}/`}
+          title={post.data.title}
+          active={post.id === current}
+        />
+      </li>
+    ))}
+  </ul>
+</details>

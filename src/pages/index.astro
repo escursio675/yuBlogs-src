@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+const posts = (await getCollection('posts')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<Layout title="Margin & Ink" description="Essays and notes">
+  <ul class="max-w-4xl mx-auto grid md:grid-cols-2 gap-gutter-md">
+    {posts.map((p) => (
+      <li><a href={`/${p.id}/`} class="block h-full bg-light-surface border border-light-outline rounded-md p-gutter-md hover:border-accent">
+        <h2 class="text-title-sm">{p.data.title}</h2>
+        <p class="text-body-md text-light-on-surface-muted">{p.data.summary}</p>
+      </a></li>
+    ))}
+  </ul>
+</Layout>

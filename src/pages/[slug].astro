@@ -1,0 +1,25 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+export async function getStaticPaths() {
+  return (await getCollection('posts')).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, genre, date, summary } = post.data;
+---
+<Layout title={title} description={summary} current={post.id}>
+  <article class="max-w-4xl mx-auto flex flex-col gap-gutter-lg">
+    <header class="rounded-md p-gutter-lg bg-accent-tint flex flex-col gap-gutter-md">
+      <p class="text-label-sm">{genre} · {date.toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}</p>
+      <h1 class="text-display-lg-mobile lg:text-display-lg">{title}</h1>
+      <p class="text-body-lg">{summary}</p>
+    </header>
+    <div class="max-w-prose w-full mx-auto flex flex-col gap-gutter-md text-body-lg [&_h2]:text-headline-md [&_blockquote]:border-l-2 [&_blockquote]:border-accent [&_blockquote]:pl-gutter-md [&_blockquote]:italic">
+      <Content />
+    </div>
+  </article>
+</Layout>
