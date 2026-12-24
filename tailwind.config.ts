@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss';
+import typography from '@tailwindcss/typography';
 import forms from '@tailwindcss/forms';
 import cq from '@tailwindcss/container-queries';
 
@@ -29,5 +30,5 @@ export default {
     },
     transitionDuration: { 'state-change': '120ms' },
   } },
-  plugins: [forms, cq],
+  plugins: [forms, cq, typography],
 } satisfies Config;
