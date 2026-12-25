@@ -33,13 +33,13 @@ const posts = (await getCollection('posts')).sort(
     <div
       data-sidebar-shell
       data-sidebar-collapsed="true"
-      class="group/shell min-h-screen flex flex-col lg:flex-row"
+      class="group/shell min-h-screen flex flex-col lg:flex-row lg:items-start"
     >
       <Sidebar posts={posts} current={current} />
-      <main class="flex-1 px-gutter-md py-gutter-lg lg:p-gutter-xl">
+      <main class="flex-1 min-w-0 px-gutter-md py-gutter-lg lg:p-gutter-xl">
         <SidebarToggle
           label="Margin & Ink"
-          class="hidden group-data-[sidebar-collapsed=true]/shell:inline-flex mb-gutter-md"
+          class="hidden group-data-[sidebar-collapsed=true]/shell:flex w-fit sticky top-gutter-lg lg:top-gutter-xl z-10 mb-gutter-md"
         />
         <slot />
       </main>
