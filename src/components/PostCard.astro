@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { readingTime } from '../utils/readingTime';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { genre, title, summary } = post.data;
+---
+
+<a
+  href={`/${post.id}/`}
+  class="flex h-full flex-col justify-between gap-gutter-sm bg-light-surface border border-light-outline rounded-md p-gutter-md hover:border-accent transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+>
+  <div class="flex flex-col gap-gutter-xs">
+    <p class="text-label-sm text-accent-text">{genre} · {readingTime(post.body)} min read</p>
+    <h3 class="text-title-sm">{title}</h3>
+  </div>
+  <p class="text-body-md text-light-on-surface-muted">{summary}</p>
+</a>

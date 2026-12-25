@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+  current: string;
+  count?: number;
+}
+
+const { posts, current, count = 2 } = Astro.props;
+
+const currentGenre = posts.find((p) => p.id === current)?.data.genre;
+const others = posts.filter((p) => p.id !== current);
+
+// Same-genre posts first, then everything else, newest first within each group
+const related = [
+  ...others.filter((p) => p.data.genre === currentGenre),
+  ...others.filter((p) => p.data.genre !== currentGenre),
+].slice(0, count);
+---
+
+{related.length > 0 && (
+  <section aria-label="Continue reading" class="flex flex-col gap-gutter-md">
+    <h2 class="text-title-sm">Continue reading</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+      {related.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+)}
