@@ -18,7 +18,7 @@ export default {
     spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px' },
     fontFamily: Object.fromEntries(['sans', 'display', 'title'].map((k) => [k, ['Satoshi', 'sans-serif']])),
     fontSize: {
-      'display-lg': type('44px', '52px', '-0.5px', '600'),
+      'display-lg': type('44px', '52px', '-0.5px', '700'),
       'display-lg-mobile': type('32px', '38px', '-0.25px', '600'),
       'headline-md': type('28px', '36px', '-0.25px', '600'),
       'title-lg': type('18px', '26px', '-0.1px', '600'),
