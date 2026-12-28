@@ -1,0 +1,37 @@
+---
+// Add <CopyCodeButtons /> once on any page that renders Markdown
+---
+<script>
+  const LABEL = 'Copy';
+
+  document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'relative group';
+    pre.replaceWith(wrapper);
+    wrapper.appendChild(pre);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = LABEL;
+    button.setAttribute('aria-label', 'Copy code to clipboard');
+    button.className =
+      'absolute top-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs rounded-sm ' +
+      'bg-light-surface border border-light-outline text-label-sm text-light-on-surface ' +
+      'hover:border-accent transition-opacity duration-state-change ' +
+      'lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 ' +
+      'focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
+    wrapper.appendChild(button);
+
+    let timer: number | undefined;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent ?? '');
+        button.textContent = 'Copied!';
+      } catch {
+        button.textContent = 'Failed';
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (button.textContent = LABEL), 1600);
+    });
+  });
+</script>

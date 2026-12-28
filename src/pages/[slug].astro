@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import ContinueReading from '../components/ContinueReading.astro';
 import { readingTime } from '../utils/readingTime';
+import CopyButton from '../utils/copyButton.astro';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts')).sort(
@@ -38,4 +39,5 @@ const { title, genre, date, summary } = post.data;
     </article>
     <ContinueReading posts={posts} current={post.id} />
   </div>
+  <CopyButton />
 </Layout>
