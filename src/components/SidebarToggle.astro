@@ -23,13 +23,25 @@ const { label, class: className } = Astro.props;
 <script>
   const shell = document.querySelector<HTMLElement>('[data-sidebar-shell]');
   const toggles = document.querySelectorAll<HTMLButtonElement>('[data-sidebar-toggle]');
+  const closers = document.querySelectorAll<HTMLElement>('[data-sidebar-close]');
+
+  function setCollapsed(collapsed: boolean) {
+    if (!shell) return;
+    shell.dataset.sidebarCollapsed = String(collapsed);
+    toggles.forEach((t) => t.setAttribute('aria-expanded', String(!collapsed)));
+    // Stop the page behind the drawer from scrolling on small screens
+    document.body.classList.toggle('max-lg:overflow-hidden', !collapsed);
+  }
 
   toggles.forEach((toggle) => {
     toggle.addEventListener('click', () => {
-      if (!shell) return;
-      const collapsed = shell.dataset.sidebarCollapsed !== 'true';
-      shell.dataset.sidebarCollapsed = String(collapsed);
-      toggles.forEach((t) => t.setAttribute('aria-expanded', String(!collapsed)));
+      setCollapsed(shell?.dataset.sidebarCollapsed !== 'true');
     });
+  });
+
+  closers.forEach((el) => el.addEventListener('click', () => setCollapsed(true)));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setCollapsed(true);
   });
 </script>
