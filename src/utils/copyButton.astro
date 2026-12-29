@@ -7,6 +7,7 @@
   document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
     const wrapper = document.createElement('div');
     wrapper.className = 'relative group';
+    wrapper.dataset.codeBlock = '';
     pre.replaceWith(wrapper);
     wrapper.appendChild(pre);
 
@@ -18,7 +19,10 @@
       'absolute top-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs rounded-sm ' +
       'bg-light-surface border border-light-outline text-label-sm text-light-on-surface ' +
       'hover:border-accent transition-opacity duration-state-change ' +
-      'lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 ' +
+      'opacity-0 pointer-events-none ' +
+      'group-data-[active=true]:opacity-100 group-data-[active=true]:pointer-events-auto ' +
+      '[@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-hover:pointer-events-auto ' +
+      'focus-visible:opacity-100 focus-visible:pointer-events-auto ' +
       'focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
     wrapper.appendChild(button);
 
@@ -32,6 +36,17 @@
       }
       clearTimeout(timer);
       timer = window.setTimeout(() => (button.textContent = LABEL), 1600);
+    });
+  });
+
+  // Touch devices: tap a block to show its button, tap elsewhere to hide it
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('[data-code-block] button')) return; // copying keeps it open
+
+    const tapped = target.closest<HTMLElement>('[data-code-block]');
+    document.querySelectorAll<HTMLElement>('[data-code-block]').forEach((block) => {
+      block.dataset.active = String(block === tapped && block.dataset.active !== 'true');
     });
   });
 </script>
