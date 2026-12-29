@@ -16,7 +16,10 @@ export default {
     },
     borderRadius: { sm: '6px', DEFAULT: '8px', md: '12px', lg: '16px' },
     spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px' },
-    fontFamily: Object.fromEntries(['sans', 'display', 'title'].map((k) => [k, ['Satoshi', 'sans-serif']])),
+    fontFamily: {
+      ...Object.fromEntries(['sans', 'display', 'title'].map((k) => [k, ['Satoshi', 'sans-serif']])),
+      logo: ['ApercuMono', 'monospace'],
+    },
     fontSize: {
       'display-lg': type('44px', '52px', '-0.5px', '700'),
       'display-lg-mobile': type('32px', '38px', '-0.25px', '600'),

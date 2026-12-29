@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import SidebarGroup from './SidebarGroup.astro';
 import SidebarToggle from './SidebarToggle.astro';
+import SidebarFooter from './SidebarFooter.astro';
 
 interface Props {
   posts: CollectionEntry<'posts'>[];
@@ -41,4 +42,6 @@ const genres = [...new Set(posts.map((p) => p.data.genre))];
       />
     ))}
   </nav>
+
+  <SidebarFooter />
 </aside>
