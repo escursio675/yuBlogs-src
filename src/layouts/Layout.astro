@@ -64,7 +64,7 @@ const posts = (await getCollection('posts')).sort(
       <Sidebar posts={posts} current={current} />
       <main class="flex-1 min-w-0 px-gutter-md py-gutter-lg lg:p-gutter-xl">
         <SidebarToggle
-          label="Margin & Ink"
+          icon="collapse" label="Expand"
           class="hidden group-data-[sidebar-collapsed=true]/shell:flex w-fit sticky top-gutter-lg lg:top-gutter-xl z-10 mb-gutter-md"
         />
         <slot />

@@ -31,7 +31,7 @@ const genres = [...new Set(posts.map((p) => p.data.genre))];
 >
   <div class="flex items-center justify-between">
     <a href="/" class="text-title-lg">yuBlogs</a>
-    <SidebarToggle label="Collapse" />
+    <SidebarToggle icon="collapse" label="Collapse"/>
   </div>
   <nav class="flex flex-col gap-gutter-md">
     {genres.map((genre) => (

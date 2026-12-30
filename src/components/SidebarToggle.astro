@@ -1,10 +1,12 @@
 ---
 interface Props {
   label: string;
+  icon: 'expand' | 'collapse';
   class?: string;
 }
 
-const { label, class: className } = Astro.props;
+const { label, icon, class: className } = Astro.props;
+const arrow = icon === 'collapse' ? 'm16 15-3-3 3-3' : 'm14 9 3 3-3 3';
 ---
 
 <button
@@ -12,12 +14,29 @@ const { label, class: className } = Astro.props;
   data-sidebar-toggle
   aria-controls="sidebar"
   aria-expanded="false"
+  aria-label={label}
+  title={label}
   class:list={[
-    'inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface border border-light-outline hover:border-accent text-label-sm select-none',
+    'inline-flex h-9 w-9 items-center justify-center rounded-sm bg-light-background text-light-on-surface select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent',
     className,
   ]}
 >
-  {label}
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <rect width="18" height="18" x="3" y="3" rx="2" />
+    <path d="M9 3v18" />
+    <path d={arrow} />
+  </svg>
 </button>
 
 <script>
