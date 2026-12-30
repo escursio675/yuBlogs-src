@@ -1,9 +1,85 @@
 ---
 import Modal from './Modal.astro';
+
+const sections = [
+  {
+    title: 'Font',
+    group: 'font',
+    options: [
+      { label: 'Satoshi', value: 'sans', selected: true, class: 'bg-light-surface font-satoshi' },
+      { label: 'ApercuMono', value: 'mono', class: 'bg-light-surface font-logo' },
+      { label: 'JetBrainsMono', value: 'jetbrains', class: 'bg-light-surface font-jetbrains' },
+    ],
+  },
+  {
+    title: 'Theme',
+    group: 'theme',
+    options: [
+      { label: 'Original Light', value: 'original-light' },
+      { label: 'Warm Dark', value: 'warm-dark' },
+      { label: 'Editorial Cream', value: 'editorial-cream', selected: true },
+      { label: 'High Contrast', value: 'high-contrast' },
+      { label: 'Scandinavian', value: 'scandinavian' },
+      { label: 'Midnight', value: 'midnight' },
+      { label: 'Soft Earthy', value: 'soft-earthy' },
+    ].map((option) => ({ ...option, class: 'bg-light-background text-light-on-surface' })),
+  },
+];
 ---
 
 <Modal id="settings-modal" title="Settings">
-  <p class="text-body-md text-light-on-surface-muted">
-    Settings will go here.
-  </p>
+  {sections.map((section) => (
+    <section class="flex flex-col gap-gutter-sm">
+      <h3 class="text-title-sm">{section.title}</h3>
+      <div class="flex flex-wrap gap-gutter-sm">
+        {section.options.map((option) => (
+          <button
+            type="button"
+            data-option-group={section.group}
+            data-option-value={option.value}
+            data-default={option.selected ? '' : undefined}
+            data-theme={section.group === 'theme' ? option.value : undefined}
+            aria-pressed={option.selected ?? false}
+            class:list={[
+              'rounded-sm border border-light-outline px-gutter-md py-gutter-sm text-label-md hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent aria-pressed:border-accent aria-pressed:ring-1 aria-pressed:ring-accent',
+              option.class,
+            ]}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </section>
+  ))}
 </Modal>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-option-group]');
+  const groups = [...new Set([...buttons].map((b) => b.dataset.optionGroup!))];
+
+  function showSelected(group: string, value: string) {
+    buttons.forEach((button) => {
+      if (button.dataset.optionGroup !== group) return;
+      button.setAttribute('aria-pressed', String(button.dataset.optionValue === value));
+    });
+  }
+
+  // On load, match each group's buttons to what the head script applied (or the default)
+  groups.forEach((group) => {
+    const fallback = document.querySelector<HTMLElement>(`[data-option-group="${group}"][data-default]`);
+    showSelected(group, document.documentElement.dataset[group] ?? fallback?.dataset.optionValue ?? '');
+  });
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const group = button.dataset.optionGroup;
+      const value = button.dataset.optionValue;
+      if (!group || !value) return;
+      document.documentElement.dataset[group] = value;
+      showSelected(group, value);
+      try {
+        localStorage.setItem(group, value);
+      } catch {}
+    });
+  });
+</script>

@@ -39,6 +39,21 @@ const posts = (await getCollection('posts')).sort(
       type="font/ttf"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/fonts/JetBrainsMono-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <script is:inline>
+      try {
+        for (const key of ['theme', 'font']) {
+          const value = localStorage.getItem(key);
+          if (value) document.documentElement.dataset[key] = value;
+        }
+      } catch {}
+    </script>
   </head>
   <body class="bg-light-background text-light-on-surface antialiased">
     <div

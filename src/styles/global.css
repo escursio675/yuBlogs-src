@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Body font. Satoshi is the default when no data-font is set. */
+:root,
+[data-font='sans'] { --font-body: 'Satoshi'; }
+[data-font='mono'] { --font-body: 'ApercuMono'; }
+[data-font='jetbrains'] { --font-body: 'JetBrainsMono'; }
+
 @font-face {
   font-family: 'Satoshi';
   src: url('/fonts/Satoshi-Regular.otf') format('opentype');
@@ -48,6 +54,72 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrainsMono';
+  src: url('/fonts/JetBrainsMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Theme values. Editorial Cream is the default when no data-theme is set. */
+:root,
+[data-theme='editorial-cream'] {
+  --background: #FAF7F2; --surface: #FFFFFF; --text: #2C2C2C;
+  --text-muted: #6B6864; --border: rgba(44, 44, 44, 0.1); --accent: #2D5016;
+}
+[data-theme='original-light'] {
+  --background: #F6F6F6; --surface: #FFFFFF; --text: #1A1A1A;
+  --text-muted: #737373; --border: rgba(0, 0, 0, 0.06); --accent: #FF2E63;
+}
+[data-theme='warm-dark'] {
+  color-scheme: dark;
+  --background: #1A1A1A; --surface: #262626; --text: #F5F0E8;
+  --text-muted: #A09A90; --border: rgba(245, 240, 232, 0.1); --accent: #D4A373;
+}
+[data-theme='high-contrast'] {
+  --background: #FFFFFF; --surface: #FFFFFF; --text: #000000;
+  --text-muted: #555555; --border: #000000; --accent: #000000;
+}
+[data-theme='scandinavian'] {
+  --background: #F2F5F8; --surface: #FFFFFF; --text: #0F172A;
+  --text-muted: #64748B; --border: rgba(15, 23, 42, 0.08); --accent: #2563EB;
+}
+[data-theme='midnight'] {
+  color-scheme: dark;
+  --background: #0F172A; --surface: #1E293B; --text: #F8FAFC;
+  --text-muted: #CBD5E1; --border: rgba(255, 255, 255, 0.08); --accent: #FF6B6B;
+}
+[data-theme='soft-earthy'] {
+  --background: #F7F3EF; --surface: #FCFAF8; --text: #3E2723;
+  --text-muted: #8D7A71; --border: rgba(62, 39, 35, 0.08); --accent: #E07A5F;
+}
+
+/* Tokens your palettes don't define, derived from the ones they do */
+:root,
+[data-theme] {
+  --accent-tint: color-mix(in srgb, var(--accent) 12%, var(--background));
+  --accent-text: var(--accent);
+  --surface-subtle: color-mix(in srgb, var(--text) 5%, var(--background));
+}
+
+/* Make the typography plugin follow the theme instead of its own grays */
+.prose {
+  --tw-prose-body: var(--text);
+  --tw-prose-headings: var(--text);
+  --tw-prose-bold: var(--text);
+  --tw-prose-links: var(--accent);
+  --tw-prose-quotes: var(--text);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-counters: var(--text-muted);
+  --tw-prose-bullets: var(--text-muted);
+  --tw-prose-captions: var(--text-muted);
+  --tw-prose-code: var(--text);
+  --tw-prose-hr: var(--border);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
 }
 
 .material-symbols-outlined { width: 1em; overflow: hidden; line-height: 1; vertical-align: middle; }

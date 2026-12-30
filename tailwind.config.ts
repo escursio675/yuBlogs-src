@@ -10,15 +10,23 @@ export default {
   content: ['./src/**/*.{astro,md,js}'],
   theme: { extend: {
     colors: {
-      accent: '#2D5016', 'accent-tint': '#EEF4E9', 'accent-text': '#2D5016',
-      'light-background': '#FAF7F2', 'light-surface': '#FFFFFF', 'light-surface-subtle': '#F4EFE6',
-      'light-on-surface': '#2C2C2C', 'light-on-surface-muted': '#6B6864', 'light-outline': 'rgba(44,44,44,0.1)',
+      accent: 'var(--accent)',
+      'accent-tint': 'var(--accent-tint)',
+      'accent-text': 'var(--accent-text)',
+      'light-background': 'var(--background)',
+      'light-surface': 'var(--surface)',
+      'light-surface-subtle': 'var(--surface-subtle)',
+      'light-on-surface': 'var(--text)',
+      'light-on-surface-muted': 'var(--text-muted)',
+      'light-outline': 'var(--border)',
     },
     borderRadius: { sm: '6px', DEFAULT: '8px', md: '12px', lg: '16px' },
     spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px' },
     fontFamily: {
-      ...Object.fromEntries(['sans', 'display', 'title'].map((k) => [k, ['Satoshi', 'sans-serif']])),
+      ...Object.fromEntries(['sans', 'display', 'title'].map((k) => [k, ['var(--font-body)', 'sans-serif']])),
+      satoshi: ['Satoshi', 'sans-serif'],
       logo: ['ApercuMono', 'monospace'],
+      jetbrains: ['JetBrainsMono', 'monospace']
     },
     fontSize: {
       'display-lg': type('44px', '52px', '-0.5px', '700'),
