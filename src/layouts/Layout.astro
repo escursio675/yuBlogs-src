@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Sidebar from '../components/Sidebar.astro';
 import SidebarToggle from '../components/SidebarToggle.astro';
+import SettingsModal from '../components/SettingsModal.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -54,5 +55,6 @@ const posts = (await getCollection('posts')).sort(
         <slot />
       </main>
     </div>
+    <SettingsModal />
   </body>
 </html>
