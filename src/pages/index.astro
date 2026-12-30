@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import { readingTime } from '../utils/readingTime';
 const posts = (await getCollection('posts')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
-<Layout title="Margin & Ink" description="Essays and notes">
+<Layout title="yuBlogs" description="An Attempt at Blogging">
   <ul class="max-w-4xl mx-auto grid md:grid-cols-2 gap-gutter-md">
     {posts.map((p) => (
       <li>
