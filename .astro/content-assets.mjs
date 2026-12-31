@@ -1,1 +1,10 @@
-export default new Map();
+
+import __ASTRO_IMAGE_IMPORT_Z1HjgMW from "../../assets/img1.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md";
+import __ASTRO_IMAGE_IMPORT_Zh4ARE from "../../assets/img2.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md";
+import __ASTRO_IMAGE_IMPORT_19a42D from "../../assets/img3.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md";
+import __ASTRO_IMAGE_IMPORT_Z2uMoQ0 from "../../assets/img4.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md";
+import __ASTRO_IMAGE_IMPORT_Z14xIUH from "../../assets/img5.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md";
+import __ASTRO_IMAGE_IMPORT_lFUYA from "../../assets/img6.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md";
+import __ASTRO_IMAGE_IMPORT_1LUATS from "../../assets/img7.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md";
+export default new Map([["../../assets/img1.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md", __ASTRO_IMAGE_IMPORT_Z1HjgMW], ["../../assets/img2.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md", __ASTRO_IMAGE_IMPORT_Zh4ARE], ["../../assets/img3.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md", __ASTRO_IMAGE_IMPORT_19a42D], ["../../assets/img4.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md", __ASTRO_IMAGE_IMPORT_Z2uMoQ0], ["../../assets/img5.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md", __ASTRO_IMAGE_IMPORT_Z14xIUH], ["../../assets/img6.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md", __ASTRO_IMAGE_IMPORT_lFUYA], ["../../assets/img7.png?astroContentImageFlag=&importer=src%2Fcontent%2Fposts%2FAntropicsIntroToMCP.md", __ASTRO_IMAGE_IMPORT_1LUATS]]);
+		
