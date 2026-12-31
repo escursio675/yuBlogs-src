@@ -17,7 +17,7 @@ const arrow = icon === 'collapse' ? 'm16 15-3-3 3-3' : 'm14 9 3 3-3 3';
   aria-label={label}
   title={label}
   class:list={[
-    'inline-flex h-9 w-9 items-center justify-center rounded-sm bg-light-background text-light-on-surface select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent',
+    'inline-flex items-center justify-center rounded-sm bg-light-background text-light-on-surface select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent',
     className,
   ]}
 >
@@ -62,5 +62,15 @@ const arrow = icon === 'collapse' ? 'm16 15-3-3 3-3' : 'm14 9 3 3-3 3';
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setCollapsed(true);
+  });
+
+  const desktop = window.matchMedia('(min-width: 1024px)');
+
+  document.addEventListener('click', (e) => {
+    if (!desktop.matches || shell?.dataset.sidebarCollapsed === 'true') return;
+    const target = e.target as HTMLElement;
+    // Ignore clicks inside the sidebar, on the toggle buttons, or inside a dialog
+    if (target.closest('#sidebar, [data-sidebar-toggle], dialog')) return;
+    setCollapsed(true);
   });
 </script>
