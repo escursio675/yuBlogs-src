@@ -19,15 +19,21 @@ const genres = [...new Set(posts.map((p) => p.data.genre))];
   data-sidebar-close
   tabindex="-1"
   aria-label="Close sidebar"
-  class="fixed inset-0 z-20 bg-black/40 lg:hidden group-data-[sidebar-collapsed=true]/shell:hidden"
-></button>
+  class="fixed inset-0 z-20 bg-black/40 lg:hidden
+  transition-[opacity,visibility] duration-[250ms] ease-out
+  group-data-[sidebar-collapsed=true]/shell:invisible
+  group-data-[sidebar-collapsed=true]/shell:opacity-0">
+</button>
 
 <aside
   id="sidebar"
   class="fixed top-0 left-0 z-30 h-full w-72 max-w-[85vw] overflow-y-auto bg-light-background shadow-lg
-  lg:sticky lg:z-auto lg:h-screen lg:max-w-none lg:shrink-0 lg:bg-transparent lg:shadow-none
-  p-gutter-lg flex flex-col gap-gutter-md select-none
-  group-data-[sidebar-collapsed=true]/shell:hidden"
+  lg:left-auto lg:sticky lg:z-auto lg:h-screen lg:max-w-none lg:shrink-0 lg:bg-transparent lg:shadow-none
+  p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md select-none
+  transition-[transform,margin-left,visibility] duration-[250ms] ease-out
+  group-data-[sidebar-collapsed=true]/shell:invisible
+  max-lg:group-data-[sidebar-collapsed=true]/shell:-translate-x-full
+  lg:group-data-[sidebar-collapsed=true]/shell:-ml-72"
 >
   <div class="flex items-center justify-between">
     <a href="/" class="text-title-lg">yuBlogs</a>
