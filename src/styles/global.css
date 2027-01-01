@@ -136,4 +136,20 @@
   color: var(--background);
 }
 
+/* Code blocks follow the active theme */
+:root,
+[data-theme] {
+  --astro-code-foreground: var(--text);
+  --astro-code-background: var(--surface-subtle);
+  --astro-code-token-comment: var(--text-muted);
+  --astro-code-token-punctuation: var(--text-muted);
+  --astro-code-token-keyword: var(--accent);
+  --astro-code-token-link: var(--accent);
+  --astro-code-token-string: color-mix(in srgb, var(--accent) 55%, var(--text));
+  --astro-code-token-string-expression: color-mix(in srgb, var(--accent) 55%, var(--text));
+  --astro-code-token-constant: color-mix(in srgb, var(--accent) 75%, var(--text));
+  --astro-code-token-function: color-mix(in srgb, var(--accent) 35%, var(--text));
+  --astro-code-token-parameter: var(--text-muted);
+}
+
 .material-symbols-outlined { width: 1em; overflow: hidden; line-height: 1; vertical-align: middle; }
