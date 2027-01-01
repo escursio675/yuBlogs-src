@@ -47,6 +47,13 @@ const posts = (await getCollection('posts')).sort(
       type="font/ttf"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/fonts/times.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
     <script is:inline>
       try {
         for (const key of ['theme', 'font']) {

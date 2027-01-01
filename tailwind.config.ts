@@ -26,7 +26,8 @@ export default {
       ...Object.fromEntries(['sans', 'display', 'title'].map((k) => [k, ['var(--font-body)', 'sans-serif']])),
       satoshi: ['Satoshi', 'sans-serif'],
       logo: ['ApercuMono', 'monospace'],
-      jetbrains: ['JetBrainsMono', 'monospace']
+      jetbrains: ['JetBrainsMono', 'monospace'],
+      times: ['TimesNewRoman', 'serif']
     },
     fontSize: {
       'display-lg': type('44px', '52px', '-0.5px', '700'),
