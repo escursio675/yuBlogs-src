@@ -73,6 +73,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'PixelOperator';
+  src: url('/fonts/PixelOperator8.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Theme values. Editorial Cream is the default when no data-theme is set. */
 :root,
 [data-theme='editorial-cream'] {

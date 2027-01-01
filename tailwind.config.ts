@@ -27,7 +27,8 @@ export default {
       satoshi: ['Satoshi', 'sans-serif'],
       logo: ['ApercuMono', 'monospace'],
       jetbrains: ['JetBrainsMono', 'monospace'],
-      times: ['TimesNewRoman', 'serif']
+      times: ['TimesNewRoman', 'serif'],
+      pixeloperator: ['PixelOperator', 'sans-serif'],
     },
     fontSize: {
       'display-lg': type('44px', '52px', '-0.5px', '700'),

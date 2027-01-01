@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import informGif from '../assets/Inform.gif';
+import coffeeGif from '../assets/Coffee.gif';
+
+const states = {
+  lost: {
+    src: informGif.src,
+    alt: 'A kitty looking up at you',
+    caption: '"You lost, buddy?"',
+  },
+  coffee: {
+    src: coffeeGif.src,
+    alt: 'A kitty enjoying a cup of coffee',
+    caption: '"Good choice. Stay a while."',
+  },
+};
+---
+
+<Layout title="Page not found | yuBlogs" description="This page doesn't exist.">
+  <section class="font-pixeloperator mx-auto flex max-w-prose flex-col items-center gap-gutter-md py-gutter-xl text-center">
+    <p class="text-label-md text-accent-text">404</p>
+    <h1 class="text-display-lg-mobile lg:text-display-lg">Page not found</h1>
+
+    <figure data-coffee-figure data-states={JSON.stringify(states)} class="flex flex-col items-center gap-gutter-sm">
+      <img
+        src={states.lost.src}
+        width={200}
+        height={300}
+        alt={states.lost.alt}
+        class="h-[300px] w-[200px] max-w-full object-contain"
+      />
+      <!-- min-h reserves two lines, so a longer caption can never push the page down -->
+      <figcaption aria-live="polite" class="min-h-[2.25rem] text-label-md text-light-on-surface-muted">
+        <em>{states.lost.caption}</em>
+      </figcaption>
+    </figure>
+
+    <p class="text-body-xs text-light-on-surface-muted">
+      The page you're looking for doesn't exist or may have moved. You can follow this kitty home or stay for some coffee.
+    </p>
+
+    <div class="flex flex-col flex-wrap justify-center gap-gutter-sm">
+      <a
+        href="/"
+        data-home-link
+        class="rounded-sm border border-light-outline bg-light-surface px-gutter-md py-gutter-sm text-label-md hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+      >
+        Back to Home
+      </a>
+      <button
+        type="button"
+        data-coffee-button
+        class="rounded-sm border border-light-outline bg-light-surface px-gutter-md py-gutter-sm text-label-md hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+      >
+        Coffee Time!
+      </button>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  type State = { src: string; alt: string; caption: string };
+
+  const figure = document.querySelector<HTMLElement>('[data-coffee-figure]');
+  const button = document.querySelector<HTMLButtonElement>('[data-coffee-button]');
+  const homeLink = document.querySelector<HTMLAnchorElement>('[data-home-link]');
+  const img = figure?.querySelector('img');
+  const caption = figure?.querySelector('figcaption em');
+
+  if (figure && button && homeLink && img && caption) {
+    const coffee: State = JSON.parse(figure.dataset.states ?? '{}').coffee;
+
+    // Download and decode the coffee image ahead of time, so the swap is instant
+    let ready: Promise<void> | undefined;
+    function preload() {
+      if (!ready) {
+        const image = new Image();
+        image.src = coffee.src;
+        ready = image.decode().catch(() => {});
+      }
+      return ready;
+    }
+    const idle = window.requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 200));
+    idle(preload);
+    button.addEventListener('pointerenter', preload, { once: true });
+
+    button.addEventListener(
+      'click',
+      async () => {
+        await preload();
+        img.src = coffee.src;
+        img.alt = coffee.alt;
+        caption.textContent = coffee.caption;
+        button.hidden = true;
+        homeLink.focus({ preventScroll: true }); // keep keyboard users from losing their place
+      },
+      { once: true }
+    );
+  }
+</script>
